@@ -10,8 +10,9 @@ Office documents for regression tests, feature tests and day-to-day development.
 | `features/` | One file per feature under test           | `<feature>.ext`, e.g. `tracked-changes.docx` |
 | `samples/`  | Realistic documents for general dev use   | descriptive kebab-case                  |
 
-- Use kebab-case names.
-- Bug files are prefixed with the lowercase Euro-Office repo name and issue number, e.g. `core-157-…`, `documentserver-215-…`.
+- Use lowercase kebab-case names, no subfolders.
+- CI checks names with [`.github/check-filenames.sh`](.github/check-filenames.sh), run it locally before committing.
+- Bug files are prefixed with the lowercase Euro-Office repo name (underscores become hyphens) and issue number, e.g. `core-157-…`, `documentserver-215-…`, `build-tools-12-…`.
 - Bugs that need several files share that prefix, e.g. `core-1234-source.docx`, `core-1234-roundtrip.odt`.
 
 ## Sidecar notes
