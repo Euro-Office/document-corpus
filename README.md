@@ -1,0 +1,47 @@
+# Document corpus
+
+Office documents for regression tests, feature tests and day-to-day development.
+
+## Layout
+
+| Folder      | Purpose                                   | Naming                                  |
+|-------------|-------------------------------------------|-----------------------------------------|
+| `bugs/`     | Minimal reproducers for reported bugs     | `<issue#>-short-description.ext`        |
+| `features/` | One file per feature under test           | `<feature>.ext`, e.g. `tracked-changes.docx` |
+| `samples/`  | Realistic documents for general dev use   | descriptive kebab-case                  |
+
+- Use kebab-case names.
+- Bugs that need several files share the issue prefix, e.g. `1234-source.docx`, `1234-roundtrip.odt`.
+
+## Sidecar notes
+
+Add a `<filename>-README.md` next to a file to describe it, e.g. `1234-table-border-lost.docx-README.md`.
+Keep the extension in the name so files with the same stem stay distinct.
+
+Useful content: issue link, steps to reproduce, expected vs. actual result, source of the file.
+
+## Licensing
+
+This repository follows the [REUSE](https://reuse.software) specification.
+
+- Everything defaults to `CC0-1.0` via [`REUSE.toml`](REUSE.toml).
+- Files under a different license get an override entry in `REUSE.toml`:
+
+  ```toml
+  [[annotations]]
+  path = "samples/example-report.pdf"
+  precedence = "override"
+  SPDX-FileCopyrightText = "2026 Example Org"
+  SPDX-License-Identifier = "CC-BY-4.0"
+  ```
+
+- Add the full license text to `LICENSES/` with `reuse download <SPDX-ID>`.
+- Check with `reuse lint` before committing.
+
+License information belongs in `REUSE.toml`, not in sidecar READMEs, so tooling can verify it.
+
+## What may be added
+
+- Only files you created yourself, or files whose license allows redistribution.
+- No files from user bug reports unless the reporter explicitly agreed. Recreate a minimal reproducer instead.
+- No personal or confidential data. Check document metadata (author, comments, tracked changes) before committing.
