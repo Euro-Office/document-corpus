@@ -4,3 +4,21 @@ version = 1
 path = "**"
 SPDX-FileCopyrightText = "2026 Euro-Office contributors"
 SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = "samples/nextcloud-template-*"
+precedence = "override"
+SPDX-FileCopyrightText = "Nextcloud example-files template authors, see https://github.com/nextcloud/example-files/blob/master/Templates%20credits.md"
+SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = "samples/nextcloud-template-gotong-royong.odp"
+precedence = "override"
+SPDX-FileCopyrightText = "Rania Amina, https://lumbung.gimpscape.org/libreoffice/gotong-royong-by-rania-amina/"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = "samples/nextcloud-template-yellow-idea.odp"
+precedence = "override"
+SPDX-FileCopyrightText = "Dwi Alita, https://lumbung.gimpscape.org/libreoffice/yellow-idea-by-dwi-alita/"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
