@@ -6,16 +6,17 @@ Office documents for regression tests, feature tests and day-to-day development.
 
 | Folder      | Purpose                                   | Naming                                  |
 |-------------|-------------------------------------------|-----------------------------------------|
-| `bugs/`     | Minimal reproducers for reported bugs     | `<issue#>-short-description.ext`        |
+| `bugs/`     | Minimal reproducers for reported bugs     | `<repo>-<issue#>-description.ext`      |
 | `features/` | One file per feature under test           | `<feature>.ext`, e.g. `tracked-changes.docx` |
 | `samples/`  | Realistic documents for general dev use   | descriptive kebab-case                  |
 
 - Use kebab-case names.
-- Bugs that need several files share the issue prefix, e.g. `1234-source.docx`, `1234-roundtrip.odt`.
+- Bug files are prefixed with the lowercase Euro-Office repo name and issue number, e.g. `core-157-…`, `documentserver-215-…`.
+- Bugs that need several files share that prefix, e.g. `core-1234-source.docx`, `core-1234-roundtrip.odt`.
 
 ## Sidecar notes
 
-Add a `<filename>-README.md` next to a file to describe it, e.g. `1234-table-border-lost.docx-README.md`.
+Add a `<filename>-README.md` next to a file to describe it, e.g. `core-1234-table-border-lost.docx-README.md`.
 Keep the extension in the name so files with the same stem stay distinct.
 
 Useful content: issue link, steps to reproduce, expected vs. actual result, source of the file.
