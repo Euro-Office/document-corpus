@@ -2,6 +2,7 @@
 
 One workbook that brings together, visually, most of what the Euro-Office Spreadsheet Editor can display, one feature family
 per tab. Use it for rendering and theming work, zoom and print checks, import/export round trips, regression checks and demos.
+Not meant for heavy performance or large-data tests: each tab holds at most a few dozen rows of data.
 
 ## Contents
 
