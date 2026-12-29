@@ -9,11 +9,11 @@ Office documents for regression tests, feature tests and day-to-day development.
 | `bugs/`     | Minimal reproducers for reported bugs     | `<repo>-<issue#>-description.ext`      |
 | `features/` | One file per feature under test           | `<feature>.ext`, e.g. `tracked-changes.docx` |
 | `samples/`  | Realistic documents for general dev use   | descriptive kebab-case                  |
-| `scripts/`  | Generators and checks for sample files    | `generate-<ext>.py`, `check-<ext>.py`   |
+| `scripts/`  | Generators and checks for sample files    | `generate-<ext>.py`, `check-<ext>.py`, `bugs/<bug file>.py` |
 
-- Use lowercase kebab-case names, no subfolders.
+- Use lowercase kebab-case names, no subfolders in `bugs/`, `features/` and `samples/`.
 - CI checks names with [`.github/check-filenames.sh`](.github/check-filenames.sh), run it locally before committing.
-- Bug files are prefixed with the lowercase Euro-Office repo name (underscores become hyphens) and issue number, e.g. `core-157-…`, `documentserver-215-…`, `build-tools-12-…`.
+- Bug files are prefixed with the lowercase Euro-Office repo name (underscores become hyphens) and issue number (or the number of the pull request with the fix, if there is no issue), e.g. `core-157-…`, `documentserver-215-…`, `build-tools-12-…`.
 - Bugs that need several files share that prefix, e.g. `core-1234-source.docx`, `core-1234-roundtrip.odt`.
 
 ## Generated samples
@@ -28,6 +28,16 @@ python3 scripts/check-xlsx.py samples/spreadsheet-editor-ooxml-kitchen-sink-test
 - Use Python 3.12 or newer, older versions fail or write slightly different values
 - Validating against the ECMA-376 schemas needs `xmllint` and a local copy of the schemas, the header of each check script lists its arguments
 - Open the file in Microsoft Office as well: the schemas do not catch everything that Office rejects
+
+## Generated bug files
+
+Most files in `bugs/` come from a script with the same name in `scripts/bugs/`. Change the script, not the file, then run it, for example:
+
+```sh
+python3 scripts/bugs/core-341-odt-form-letter-merge-fields-lost.py
+```
+
+`scripts/bugs/office.py` holds the parts that all of them share.
 
 ## Sidecar notes
 
