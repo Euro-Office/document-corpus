@@ -1,31 +1,7 @@
 #!/usr/bin/env python3
 """Article about a railway line (ODT) with three footnotes. The generator indents the XML inside the notes."""
-from office import FONTS, odf, save, target
-
-
-def p(style, *lines):
-    return ''.join(f'<text:p text:style-name="{style}">{t}</text:p>' for t in lines)
-
-
-def style(name, para='', text='', parent='Standard', attrs=''):
-    return (f'<style:style style:name="{name}" style:family="paragraph" style:parent-style-name="{parent}" {attrs}>'
-            f'<style:paragraph-properties {para}/><style:text-properties {text}/></style:style>')
-
-
-def page(name, size='fo:page-width="21cm" fo:page-height="29.7cm" style:print-orientation="portrait"', inner=''):
-    return (f'<style:page-layout style:name="{name}"><style:page-layout-properties {size} fo:margin-top="2cm" fo:margin-bottom="2cm" '
-            f'fo:margin-left="2.5cm" fo:margin-right="2.5cm"/>{inner}</style:page-layout>')
-
-
-def master(name, layout, inner=''):
-    return f'<style:master-page style:name="{name}" style:page-layout-name="{layout}">{inner}</style:master-page>'
-
-
-def styles(named, layouts, masters):
-    return (FONTS + '<office:styles><style:default-style style:family="paragraph"><style:text-properties style:font-name="Liberation Sans" fo:font-size="11pt" '
-            'fo:language="en" fo:country="GB"/></style:default-style><style:style style:name="Standard" style:family="paragraph"/>'
-            f'{named}</office:styles><office:automatic-styles>{layouts}</office:automatic-styles><office:master-styles>{masters}</office:master-styles>')
-
+from odt import master, p, page, style, styles
+from office import odf, save, target
 
 
 def note(number, *paragraphs):

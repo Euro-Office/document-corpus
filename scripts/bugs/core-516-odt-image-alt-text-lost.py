@@ -1,14 +1,7 @@
 #!/usr/bin/env python3
 """Notice of an allotment club (ODT) with a plan of the plots; the picture has a title and a description for screen readers."""
-import struct, zlib
-from office import FONTS, odf, save, target
-
-
-def png(width, height, pixel):
-    """pixel(x, y) -> (r, g, b)"""
-    chunk = lambda kind, data: struct.pack('>I', len(data)) + kind + data + struct.pack('>I', zlib.crc32(kind + data))
-    lines = b''.join(b'\0' + bytes(c for x in range(width) for c in pixel(x, y)) for y in range(height))
-    return b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', width, height, 8, 2, 0, 0, 0)) + chunk(b'IDAT', zlib.compress(lines, 9)) + chunk(b'IEND', b'')
+from odt import p
+from office import FONTS, odf, png, save, target
 
 
 def plan(x, y):
@@ -21,10 +14,6 @@ def plan(x, y):
     if col < 3 and 14 < x % 110 < 104 and 14 < y % 120 < 106:
         return (235, 150, 60) if (col, row) == (1, 1) else ((150, 190, 110) if y % 10 < 6 else (125, 168, 90))
     return 226, 214, 190
-
-
-def p(style, *lines):
-    return ''.join(f'<text:p text:style-name="{style}">{t}</text:p>' for t in lines)
 
 
 picture = (

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """House rules (DOCX) numbered 1., 1.1, 1.2 and so on, the second level without a dot at the end."""
+from docx import style
 from office import W, XML, escape, ooxml, rels, save, target
 
 
@@ -31,12 +32,6 @@ numbering = XML + (
     + ''.join(f'<w:lvl w:ilvl="{i}"><w:start w:val="1"/><w:numFmt w:val="decimal"/><w:lvlText w:val="{text}"/><w:lvlJc w:val="left"/>'
               '<w:pPr><w:tabs><w:tab w:val="num" w:pos="709"/></w:tabs><w:ind w:left="709" w:hanging="709"/></w:pPr></w:lvl>' for i, text in enumerate(('%1.', '%1.%2')))
     + '</w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>')
-
-
-def style(sid, name, ppr='', rpr='', base='Normal'):
-    return (f'<w:style w:type="paragraph" w:styleId="{sid}"><w:name w:val="{name}"/><w:basedOn w:val="{base}"/>'
-            f'<w:pPr>{ppr}</w:pPr><w:rPr>{rpr}</w:rPr></w:style>')
-
 
 styles = XML + (
     f'<w:styles xmlns:w="{W}"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Liberation Sans" w:hAnsi="Liberation Sans" w:cs="Liberation Sans"/>'

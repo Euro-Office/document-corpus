@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Registration form (DOCX), one page, whose fill-in part is a section of its own between continuous section breaks."""
+from docx import style
 from office import W, XML, escape, ooxml, rels, save, target
 
 
@@ -36,12 +37,6 @@ body = (
     + p('What to bring', 'Subhead') + p('Old clothes, a pencil, a ruler and something to drink. We fly the kites on Thursday afternoon if the wind allows it.')
     + p('Contact', 'Subhead') + p('Alice Example, youth centre, 5 Example Square, Sampletown, workshop@example.org')
     + p('Date and signature: ____________________________________', 'Normal', '<w:spacing w:before="600"/>') + section(CONTINUOUS, 1))
-
-
-def style(sid, name, ppr='', rpr='', base='Normal'):
-    return (f'<w:style w:type="paragraph" w:styleId="{sid}"><w:name w:val="{name}"/><w:basedOn w:val="{base}"/>'
-            f'<w:pPr>{ppr}</w:pPr><w:rPr>{rpr}</w:rPr></w:style>')
-
 
 styles = XML + (
     f'<w:styles xmlns:w="{W}"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Liberation Sans" w:hAnsi="Liberation Sans" w:cs="Liberation Sans"/>'

@@ -37,7 +37,7 @@ Most files in `bugs/` come from a script with the same name in `scripts/bugs/`. 
 python3 scripts/bugs/core-341-odt-form-letter-merge-fields-lost.py
 ```
 
-`scripts/bugs/office.py` holds the parts that all of them share.
+`scripts/bugs/office.py` holds the parts that all of them share, `xlsx.py`, `ods.py`, `docx.py` and `odt.py` next to it the tables, styles and packages of one format. After a change there, run all scripts: `git status` must not show changed documents.
 
 ## Sidecar notes
 

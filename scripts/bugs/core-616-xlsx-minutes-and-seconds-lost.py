@@ -2,8 +2,7 @@
 """Water level log (XLSX): the time stamps use the built-in format for minutes, seconds and tenths (number 47)."""
 from datetime import date
 from office import REL, S, XML, escape, ooxml, rels, save, target
-
-strings, cells = [], {}
+from xlsx import cells, strings
 
 
 def put(ref, value, style='Text', formula=''):

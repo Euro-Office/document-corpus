@@ -1,13 +1,10 @@
 #!/usr/bin/env python3
 """Rules of a rehearsal room (ODT) with tracked changes, saved while the changes were hidden."""
+from odt import p
 from office import FONTS, XML, odf, save, target
 
 INFO = '<office:change-info><dc:creator>Alice Example</dc:creator><dc:date>2026-01-15T09:00:00</dc:date></office:change-info>'
 regions = []
-
-
-def p(style, *lines):
-    return ''.join(f'<text:p text:style-name="{style}">{t}</text:p>' for t in lines)
 
 
 def region(kind, content=''):

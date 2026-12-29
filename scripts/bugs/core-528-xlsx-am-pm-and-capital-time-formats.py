@@ -2,8 +2,7 @@
 """Bus timetable (XLSX): times with AM/PM, with upper-case format letters and with a word after the time."""
 from datetime import date
 from office import REL, S, XML, escape, ooxml, rels, save, target
-
-strings, cells = [], {}
+from xlsx import cells, strings
 
 
 def put(ref, value, style='Text', formula=''):

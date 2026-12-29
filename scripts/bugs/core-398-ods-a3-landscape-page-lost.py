@@ -1,19 +1,7 @@
 #!/usr/bin/env python3
 """Year planner (ODS) for one landscape A3 page."""
+from ods import cell, cell_style, row
 from office import FONTS, escape, odf, save, target
-
-
-def cell(value=None, style='Text', formula='', inner=''):
-    f = f' table:formula="of:={escape(formula)}"' if formula else ''
-    if value is None:
-        return f'<table:table-cell table:style-name="{style}">{inner}</table:table-cell>'
-    if isinstance(value, str):
-        return f'<table:table-cell table:style-name="{style}"{f} office:value-type="string"><text:p>{escape(value)}</text:p></table:table-cell>'
-    return f'<table:table-cell table:style-name="{style}"{f} office:value-type="float" office:value="{value}"><text:p>{value:,}</text:p></table:table-cell>'
-
-
-def row(*cells, attrs='', style='Row'):
-    return f'<table:table-row table:style-name="{style}"{attrs}>' + ''.join(cells) + '</table:table-row>'
 
 
 def table(name, columns, rows, attrs='', style='Sheet'):
@@ -30,12 +18,6 @@ rows = row(cell('Year planner 2026', 'Title')) + row(*(cell(m, 'Head') for m in 
 for day in range(1, 32):
     rows += row(*(cell(f'{day} {EVENTS.get((m, day), "")}'.strip(), 'Cell') if day <= LENGTHS[m - 1] else cell() for m in range(1, 13)))
 body = table('2026', 'A' * 12, rows)
-
-
-def cell_style(name, cell='', text='', para='', data=''):
-    return (f'<style:style style:name="{name}" style:family="table-cell" style:parent-style-name="Default"{data}><style:table-cell-properties style:vertical-align="middle" {cell}/>'
-            f'<style:paragraph-properties {para}/><style:text-properties {text}/></style:style>')
-
 
 line = 'fo:border="0.5pt solid #b0b7bc"'
 automatic = (

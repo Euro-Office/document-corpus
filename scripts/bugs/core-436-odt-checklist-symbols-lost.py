@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
 """Result of a bicycle inspection (ODT). The bullets of the lists are symbols: check mark, cross and arrow."""
+from odt import p
 from office import FONTS, odf, save, target
-
-
-def p(style, *lines):
-    return ''.join(f'<text:p text:style-name="{style}">{t}</text:p>' for t in lines)
 
 
 def bullets(style, *lines):

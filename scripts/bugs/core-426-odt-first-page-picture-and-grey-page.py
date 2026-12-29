@@ -1,24 +1,14 @@
 #!/usr/bin/env python3
 """Flyer of a hiking week (ODT): the first page has a picture as background, the landscape timetable after it a grey page colour."""
-import math, struct, zlib
-from office import FONTS, odf, save, target
-
-
-def png(width, height, pixel):
-    """pixel(x, y) -> (r, g, b)"""
-    chunk = lambda kind, data: struct.pack('>I', len(data)) + kind + data + struct.pack('>I', zlib.crc32(kind + data))
-    lines = b''.join(b'\0' + bytes(c for x in range(width) for c in pixel(x, y)) for y in range(height))
-    return b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', width, height, 8, 2, 0, 0, 0)) + chunk(b'IDAT', zlib.compress(lines, 9)) + chunk(b'IEND', b'')
+import math
+from odt import p
+from office import FONTS, odf, png, save, target
 
 
 def hills(x, y):
     """Bright sky above three rows of green hills"""
     row = sum(y > base + size * math.sin((x + shift) / length) for base, size, shift, length in ((205, 14, 0, 30), (232, 10, 50, 22), (258, 8, 10, 40)))
     return ((225 + y // 12, 240, 250), (190, 215, 170), (165, 200, 140), (140, 182, 115))[row]
-
-
-def p(style, *lines):
-    return ''.join(f'<text:p text:style-name="{style}">{t}</text:p>' for t in lines)
 
 
 DAYS = [('Monday', 'Mill valley', '9 km', '180 m', '9:30, bus stop Mill Lane'), ('Tuesday', 'Two lakes', '13 km', '240 m', '9:00, railway station'),

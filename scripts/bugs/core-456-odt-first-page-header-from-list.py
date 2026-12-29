@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
 """Manual of a water pump (ODT). It starts with a numbered heading, and the first page has a header of its own."""
+from odt import p
 from office import FONTS, odf, save, target
-
-
-def p(style, *lines):
-    return ''.join(f'<text:p text:style-name="{style}">{t}</text:p>' for t in lines)
 
 
 def chapter(n, text, style='Chapter'):

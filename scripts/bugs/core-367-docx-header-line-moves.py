@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Course handout (DOCX): the same header with a drawn line on both pages, the second page starts with a table."""
+from docx import style
 from office import A, REL, W, XML, escape, ooxml, rels, save, target
 
 
@@ -41,12 +42,6 @@ body = (
     + table((1500, 4700, 2800), [('Time', 'Topic', 'Room'), ('9:00', 'Welcome, checking the scene', 'Main room'), ('9:45', 'Emergency call', 'Main room'), ('10:30', 'Recovery position', 'Gym'),
                                  ('12:00', 'Lunch', 'Canteen'), ('13:00', 'Chest compressions', 'Gym'), ('14:15', 'Defibrillator', 'Gym'), ('15:30', 'Questions, certificates', 'Main room')])
     + p('Please be back in the room on time after the breaks.', 'Normal', '<w:spacing w:before="200"/>') + section)
-
-
-def style(sid, name, ppr='', rpr='', base='Normal'):
-    return (f'<w:style w:type="paragraph" w:styleId="{sid}"><w:name w:val="{name}"/><w:basedOn w:val="{base}"/>'
-            f'<w:pPr>{ppr}</w:pPr><w:rPr>{rpr}</w:rPr></w:style>')
-
 
 styles = XML + (
     f'<w:styles xmlns:w="{W}"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Liberation Sans" w:hAnsi="Liberation Sans" w:cs="Liberation Sans"/>'

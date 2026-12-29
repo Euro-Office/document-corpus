@@ -1,19 +1,7 @@
 #!/usr/bin/env python3
 """Stock list (ODS) with a second block far below the list, after 4,980 empty rows."""
+from ods import cell, cell_style, row
 from office import FONTS, escape, odf, save, target
-
-
-def cell(value=None, style='Text', formula=''):
-    f = f' table:formula="of:={escape(formula)}"' if formula else ''
-    if value is None:
-        return f'<table:table-cell table:style-name="{style}"/>'
-    if isinstance(value, str):
-        return f'<table:table-cell table:style-name="{style}" office:value-type="string"><text:p>{escape(value)}</text:p></table:table-cell>'
-    return f'<table:table-cell table:style-name="{style}"{f} office:value-type="float" office:value="{value}"><text:p>{value:,}</text:p></table:table-cell>'
-
-
-def row(*cells, attrs='', style='Row'):
-    return f'<table:table-row table:style-name="{style}"{attrs}>' + ''.join(cells) + '</table:table-row>'
 
 
 def table(name, columns, rows, attrs=''):
@@ -37,12 +25,6 @@ used = len(TOOLS) + 2
 body = table('Stock', 'ABC', block('Stock list of the tool library', TOOLS)
              + row('<table:table-cell table:number-columns-repeated="3"/>', attrs=f' table:number-rows-repeated="{5000 - used}"')
              + block('Tools no longer lent out', RETIRED))
-
-
-def cell_style(name, cell='', text='', para='', data=''):
-    return (f'<style:style style:name="{name}" style:family="table-cell" style:parent-style-name="Default"{data}><style:table-cell-properties style:vertical-align="middle" {cell}/>'
-            f'<style:paragraph-properties {para}/><style:text-properties {text}/></style:style>')
-
 
 line = 'fo:border="0.5pt solid #b0b7bc"'
 automatic = (

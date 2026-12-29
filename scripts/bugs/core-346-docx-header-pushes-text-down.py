@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Minutes (DOCX) that fill one page exactly, with a header and a footer inside the page margins."""
+from docx import style
 from office import REL, W, XML, escape, ooxml, rels, save, target
 
 
@@ -32,12 +33,6 @@ body = (
     '<w:pgMar w:top="1304" w:right="1418" w:bottom="1134" w:left="1418" w:header="709" w:footer="709" w:gutter="0"/></w:sectPr>')
 header = XML + f'<w:hdr xmlns:w="{W}">' + p('Sampletown Primary School, parents\' council', 'Header') + '</w:hdr>'
 footer = XML + f'<w:ftr xmlns:w="{W}">' + p('Minutes of 20 January 2026', 'Header', '<w:jc w:val="center"/>') + '</w:ftr>'
-
-
-def style(sid, name, ppr='', rpr='', base='Normal'):
-    return (f'<w:style w:type="paragraph" w:styleId="{sid}"><w:name w:val="{name}"/><w:basedOn w:val="{base}"/>'
-            f'<w:pPr>{ppr}</w:pPr><w:rPr>{rpr}</w:rPr></w:style>')
-
 
 styles = XML + (
     f'<w:styles xmlns:w="{W}"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Liberation Sans" w:hAnsi="Liberation Sans" w:cs="Liberation Sans"/>'

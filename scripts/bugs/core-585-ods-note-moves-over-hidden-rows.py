@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Heating costs (ODS): a note runs from the row before some hidden rows to a row after them."""
+from ods import cell_style, row
 from office import FONTS, escape, odf, save, target
 
 
@@ -10,10 +11,6 @@ def cell(value=None, style='Text', formula='', inner=''):
     if isinstance(value, str):
         return f'<table:table-cell table:style-name="{style}"{f} office:value-type="string"><text:p>{escape(value)}</text:p></table:table-cell>'
     return f'<table:table-cell table:style-name="{style}"{f} office:value-type="float" office:value="{value}"><text:p>{value:,}</text:p></table:table-cell>'
-
-
-def row(*cells, attrs='', style='Row'):
-    return f'<table:table-row table:style-name="{style}"{attrs}>' + ''.join(cells) + '</table:table-row>'
 
 
 def table(name, columns, rows, attrs='', style='Sheet'):
@@ -34,12 +31,6 @@ for n, (month, used) in enumerate(zip(MONTHS, USED)):
     rows += row(cell(month, 'Cell'), cell(used, 'Num'), cell(used // 10, 'Num'), remark, attrs=' table:visibility="collapse"' if 5 <= n <= 8 else '')
 rows += row(cell('Total', 'Sum'), cell(sum(USED), 'Sum', 'SUM([.B4:.B15])'), cell(sum(USED) // 10, 'Sum', 'SUM([.C4:.C15])'), cell(None, 'Sum'))
 body = table('Heating', 'ABCD', rows)
-
-
-def cell_style(name, cell='', text='', para='', data=''):
-    return (f'<style:style style:name="{name}" style:family="table-cell" style:parent-style-name="Default"{data}><style:table-cell-properties style:vertical-align="middle" {cell}/>'
-            f'<style:paragraph-properties {para}/><style:text-properties {text}/></style:style>')
-
 
 line = 'fo:border="0.5pt solid #b0b7bc"'
 automatic = (

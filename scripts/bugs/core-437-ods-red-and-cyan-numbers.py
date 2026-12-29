@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Budget of a street festival (ODS): the number format shows overspending in red and the total in cyan."""
+from ods import cell_style, row
 from office import FONTS, escape, odf, save, target
 
 
@@ -10,10 +11,6 @@ def cell(value=None, style='Text', formula='', inner=''):
     if isinstance(value, str):
         return f'<table:table-cell table:style-name="{style}"{f} office:value-type="string"><text:p>{escape(value)}</text:p></table:table-cell>'
     return f'<table:table-cell table:style-name="{style}"{f} office:value-type="float" office:value="{value}"><text:p>{value:,}</text:p></table:table-cell>'
-
-
-def row(*cells, attrs='', style='Row'):
-    return f'<table:table-row table:style-name="{style}"{attrs}>' + ''.join(cells) + '</table:table-row>'
 
 
 def table(name, columns, rows, attrs='', style='Sheet'):
@@ -29,12 +26,6 @@ rows = row(cell('Street festival 2025: budget in euros', 'Title')) + row(cell())
 rows += ''.join(row(cell(name, 'Cell'), cell(plan, 'Num'), cell(cost, 'Num'), cell(plan - cost, 'Left', f'[.B{n}]-[.C{n}]')) for n, (name, plan, cost) in enumerate(ITEMS, 4))
 rows += row(cell('Total', 'Total'), cell(planned, 'Total', 'SUM([.B4:.B9])'), cell(spent, 'Total', 'SUM([.C4:.C9])'), cell(planned - spent, 'Total', '[.B10]-[.C10]'))
 body = table('Budget', 'ABCD', rows)
-
-
-def cell_style(name, cell='', text='', para='', data=''):
-    return (f'<style:style style:name="{name}" style:family="table-cell" style:parent-style-name="Default"{data}><style:table-cell-properties style:vertical-align="middle" {cell}/>'
-            f'<style:paragraph-properties {para}/><style:text-properties {text}/></style:style>')
-
 
 line = 'fo:border="0.5pt solid #b0b7bc"'
 automatic = (

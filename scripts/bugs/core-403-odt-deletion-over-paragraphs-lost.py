@@ -1,12 +1,9 @@
 #!/usr/bin/env python3
 """Job advertisement (ODT) with tracked changes; one deletion runs over several paragraphs."""
+from odt import p
 from office import FONTS, odf, save, target
 
 INFO = '<office:change-info><dc:creator>Bob Example</dc:creator><dc:date>2026-01-15T09:00:00</dc:date></office:change-info>'
-
-
-def p(style, *lines):
-    return ''.join(f'<text:p text:style-name="{style}">{t}</text:p>' for t in lines)
 
 
 def region(n, kind, content=''):

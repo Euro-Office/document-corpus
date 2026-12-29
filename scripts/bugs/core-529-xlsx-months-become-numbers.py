@@ -2,8 +2,7 @@
 """Subscription list (XLSX): dates with the month first, and columns that show only the month, the year or the weekday."""
 from datetime import date
 from office import REL, S, XML, escape, ooxml, rels, save, target
-
-strings, cells = [], {}
+from xlsx import cells, strings
 
 
 def put(ref, value, style='Text', formula=''):

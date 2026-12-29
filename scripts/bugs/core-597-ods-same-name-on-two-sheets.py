@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Quotes of a craftsman (ODS): every sheet has its own HourlyRate, and the workbook has one too."""
+from ods import cell_style, row
 from office import FONTS, escape, odf, save, target
 
 
@@ -10,10 +11,6 @@ def cell(value=None, style='Text', formula='', inner=''):
     if isinstance(value, str):
         return f'<table:table-cell table:style-name="{style}"{f} office:value-type="string"><text:p>{escape(value)}</text:p></table:table-cell>'
     return f'<table:table-cell table:style-name="{style}"{f} office:value-type="float" office:value="{value}"><text:p>{value:,}</text:p></table:table-cell>'
-
-
-def row(*cells, attrs='', style='Row'):
-    return f'<table:table-row table:style-name="{style}"{attrs}>' + ''.join(cells) + '</table:table-row>'
 
 
 def table(name, columns, rows, attrs='', style='Sheet'):
@@ -46,12 +43,6 @@ body = (table('Rates', 'ABC', rates)
         + quote('Painting', 52, [('Cover floor and furniture', 2), ('Fill holes, sand walls', 4), ('Paint walls twice', 9), ('Paint ceiling', 3)])
         + quote('Tiling', 60, [('Remove old tiles', 6), ('Level the floor', 3), ('Lay floor tiles', 8), ('Grout and seal', 4)])
         + names('Rates', '$B$3'))
-
-
-def cell_style(name, cell='', text='', para='', data=''):
-    return (f'<style:style style:name="{name}" style:family="table-cell" style:parent-style-name="Default"{data}><style:table-cell-properties style:vertical-align="middle" {cell}/>'
-            f'<style:paragraph-properties {para}/><style:text-properties {text}/></style:style>')
-
 
 line = 'fo:border="0.5pt solid #b0b7bc"'
 automatic = (

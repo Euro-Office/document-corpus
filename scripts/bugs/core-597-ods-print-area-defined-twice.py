@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Price list (ODS), saved from XLSX before: the print area stands in the sheet and again as a named range."""
+from ods import cell_style, row
 from office import FONTS, escape, odf, save, target
 
 
@@ -10,10 +11,6 @@ def cell(value=None, style='Text', formula=''):
     if isinstance(value, str):
         return f'<table:table-cell table:style-name="{style}" office:value-type="string"><text:p>{escape(value)}</text:p></table:table-cell>'
     return f'<table:table-cell table:style-name="{style}"{f} office:value-type="float" office:value="{value}"><text:p>{value:,}</text:p></table:table-cell>'
-
-
-def row(*cells, attrs='', style='Row'):
-    return f'<table:table-row table:style-name="{style}"{attrs}>' + ''.join(cells) + '</table:table-row>'
 
 
 def table(name, columns, rows, attrs=''):
@@ -37,12 +34,6 @@ def sheet(name, plants, both):
 
 
 body = ''.join(sheet(name, plants, name != 'Trees') for name, plants in LISTS.items())
-
-
-def cell_style(name, cell='', text='', para='', data=''):
-    return (f'<style:style style:name="{name}" style:family="table-cell" style:parent-style-name="Default"{data}><style:table-cell-properties style:vertical-align="middle" {cell}/>'
-            f'<style:paragraph-properties {para}/><style:text-properties {text}/></style:style>')
-
 
 line = 'fo:border="0.5pt solid #b0b7bc"'
 automatic = (

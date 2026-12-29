@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Safety walk report (DOCX) whose action list, a table, has to start on a new page."""
+from docx import style
 from office import W, XML, escape, ooxml, rels, save, target
 
 
@@ -47,12 +48,6 @@ body = (
     + p('The action list on the next page goes to all team leads. The next safety walk is planned for 15 April 2026.')
     + table + p('Questions go to safety@example.org.')
     + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1418" w:right="1418" w:bottom="1134" w:left="1418" w:header="709" w:footer="709" w:gutter="0"/></w:sectPr>')
-
-
-def style(sid, name, ppr='', rpr='', base='Normal'):
-    return (f'<w:style w:type="paragraph" w:styleId="{sid}"><w:name w:val="{name}"/><w:basedOn w:val="{base}"/>'
-            f'<w:pPr>{ppr}</w:pPr><w:rPr>{rpr}</w:rPr></w:style>')
-
 
 tight = '<w:spacing w:before="0" w:after="0"/>'
 styles = XML + (

@@ -1,11 +1,8 @@
 #!/usr/bin/env python3
 """Link list for a photo course (ODT): several web addresses have more than one query parameter."""
 from xml.sax.saxutils import escape, quoteattr
+from odt import p
 from office import FONTS, odf, save, target
-
-
-def p(style, text):
-    return f'<text:p text:style-name="{style}">{text}</text:p>'
 
 
 def link(url, text=None):

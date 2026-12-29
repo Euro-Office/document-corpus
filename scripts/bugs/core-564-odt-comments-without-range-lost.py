@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
 """Draft programme of a street fair (ODT) with reviewer comments that sit at a point and do not mark any text."""
+from odt import p
 from office import FONTS, odf, save, target
-
-
-def p(style, *lines):
-    return ''.join(f'<text:p text:style-name="{style}">{t}</text:p>' for t in lines)
 
 
 def comment(author, initials, minute, text):

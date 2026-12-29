@@ -1,11 +1,7 @@
 #!/usr/bin/env python3
 """Programme of a summer concert (ODT) on a page with an evening sky gradient from top to bottom."""
+from odt import p
 from office import FONTS, odf, save, target
-
-
-def p(style, *lines):
-    return ''.join(f'<text:p text:style-name="{style}">{t}</text:p>' for t in lines)
-
 
 PIECES = [('19:30', 'Welcome', 'Alice Example'), ('19:40', 'Three folk songs from the north', 'Children\'s choir'), ('20:00', 'Serenade for strings', 'Chamber group'),
           ('20:30', 'Break with drinks on the terrace', ''), ('21:00', 'Dances for wind quintet', 'Quintet of the evening school'), ('21:25', 'Night piece for piano', 'Bob Example'),

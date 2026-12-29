@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Annual report of a garden club (DOCX) with ordinary Word headings on two levels."""
+from docx import style
 from office import W, XML, escape, ooxml, rels, save, target
 
 
@@ -24,12 +25,6 @@ body = (
     + p('Plans for 2026', 'Heading1')
     + p('Building a second compost area, a course on pruning fruit trees in March and an open day in June.')
     + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1418" w:right="1418" w:bottom="1134" w:left="1418" w:header="1418" w:footer="1134" w:gutter="0"/></w:sectPr>')
-
-
-def style(sid, name, ppr='', rpr='', base='Normal'):
-    return (f'<w:style w:type="paragraph" w:styleId="{sid}"><w:name w:val="{name}"/><w:basedOn w:val="{base}"/>'
-            f'<w:pPr>{ppr}</w:pPr><w:rPr>{rpr}</w:rPr></w:style>')
-
 
 styles = XML + (
     f'<w:styles xmlns:w="{W}"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Liberation Sans" w:hAnsi="Liberation Sans" w:cs="Liberation Sans"/>'

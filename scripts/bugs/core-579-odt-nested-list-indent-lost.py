@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
 """Morning routine of a swimming pool (ODT) with a three-level list that uses the older label width and position indents."""
+from odt import p
 from office import FONTS, odf, save, target
-
-
-def p(style, text):
-    return f'<text:p text:style-name="{style}">{text}</text:p>'
 
 
 def items(*entries):
