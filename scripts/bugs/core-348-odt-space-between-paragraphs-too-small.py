@@ -1,24 +1,12 @@
 #!/usr/bin/env python3
 """House rules of a youth hostel (ODT). Every paragraph has a space above and a space below, which add up."""
+from odt import master, p, style
 from office import FONTS, odf, save, target
-
-
-def p(style, *lines):
-    return ''.join(f'<text:p text:style-name="{style}">{t}</text:p>' for t in lines)
-
-
-def style(name, para='', text='', parent='Standard', attrs=''):
-    return (f'<style:style style:name="{name}" style:family="paragraph" style:parent-style-name="{parent}" {attrs}>'
-            f'<style:paragraph-properties {para}/><style:text-properties {text}/></style:style>')
 
 
 def page(name, attrs='', inner=''):
     return (f'<style:page-layout style:name="{name}"><style:page-layout-properties fo:page-width="21cm" fo:page-height="29.7cm" style:print-orientation="portrait" '
             f'fo:margin-top="2cm" fo:margin-bottom="2cm" fo:margin-left="2.5cm" fo:margin-right="2.5cm" {attrs}/>{inner}</style:page-layout>')
-
-
-def master(name, layout, inner=''):
-    return f'<style:master-page style:name="{name}" style:page-layout-name="{layout}">{inner}</style:master-page>'
 
 
 def styles(named, layouts, masters, defaults=''):

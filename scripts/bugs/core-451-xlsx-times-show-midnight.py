@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Night shift log (XLSX): plain times without a date, some of them exactly midnight."""
 from office import REL, S, XML, escape, ooxml, rels, save, target
-
-strings, cells = [], {}
+from xlsx import cells, strings
 
 
 def put(ref, value, style='Text', formula=''):

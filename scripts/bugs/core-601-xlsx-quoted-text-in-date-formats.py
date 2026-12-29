@@ -2,8 +2,7 @@
 """Course letter dates (XLSX): the date formats hold quoted words, as in Spanish and German long dates."""
 from datetime import date
 from office import REL, S, XML, escape, ooxml, rels, save, target
-
-strings, cells = [], {}
+from xlsx import cells, strings
 
 
 def put(ref, value, style='Text', formula=''):

@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Cash book (XLSX): number formats with their own section for negative numbers and for zero."""
 from office import REL, S, XML, escape, ooxml, rels, save, target
-
-strings, cells = [], {}
+from xlsx import cells, strings
 
 
 def put(ref, value, style='Text', formula=''):

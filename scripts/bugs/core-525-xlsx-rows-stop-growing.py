@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Meeting minutes (XLSX): the row heights are automatic, long texts wrap over several lines."""
 from office import REL, S, XML, escape, ooxml, rels, save, target
-
-strings, cells = [], {}
+from xlsx import cells, strings
 
 
 def put(ref, value, style='Text', formula=''):

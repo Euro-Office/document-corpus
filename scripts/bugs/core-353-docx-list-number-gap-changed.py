@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Quiz sheet (DOCX) whose question and answer numbers are followed by a space or by nothing, not by a tab."""
+from docx import style
 from office import W, XML, escape, ooxml, rels, save, target
 
 
@@ -36,12 +37,6 @@ numbering = XML + (
     + level(0, 'decimal', 'Question %1:', 'space', 0, '<w:b/>') + level(1, 'lowerLetter', '[%2]', 'space', 567)
     + '</w:abstractNum><w:abstractNum w:abstractNumId="1"><w:multiLevelType w:val="singleLevel"/>' + level(0, 'bullet', '\u2192', 'nothing', 0) + '</w:abstractNum>'
     + ''.join(f'<w:num w:numId="{n + 1}"><w:abstractNumId w:val="{n}"/></w:num>' for n in (0, 1)) + '</w:numbering>')
-
-
-def style(sid, name, ppr='', rpr='', base='Normal'):
-    return (f'<w:style w:type="paragraph" w:styleId="{sid}"><w:name w:val="{name}"/><w:basedOn w:val="{base}"/>'
-            f'<w:pPr>{ppr}</w:pPr><w:rPr>{rpr}</w:rPr></w:style>')
-
 
 styles = XML + (
     f'<w:styles xmlns:w="{W}"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Liberation Sans" w:hAnsi="Liberation Sans" w:cs="Liberation Sans"/>'

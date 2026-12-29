@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
 """Delivery note (ODT) with a classification field in the header and order data marked as metadata in the text."""
+from odt import p
 from office import FONTS, odf, save, target
-
-
-def p(style, *lines):
-    return ''.join(f'<text:p text:style-name="{style}">{t}</text:p>' for t in lines)
 
 
 def meta(n, text):

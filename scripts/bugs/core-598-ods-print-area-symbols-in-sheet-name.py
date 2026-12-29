@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Shift plan (ODS) with a print area on each sheet, the sheet names contain a hyphen or brackets."""
+from ods import cell_style, row
 from office import FONTS, escape, odf, save, target
 
 
@@ -10,10 +11,6 @@ def cell(value=None, style='Text', formula=''):
     if isinstance(value, str):
         return f'<table:table-cell table:style-name="{style}" office:value-type="string"><text:p>{escape(value)}</text:p></table:table-cell>'
     return f'<table:table-cell table:style-name="{style}"{f} office:value-type="float" office:value="{value}"><text:p>{value:,}</text:p></table:table-cell>'
-
-
-def row(*cells, attrs='', style='Row'):
-    return f'<table:table-row table:style-name="{style}"{attrs}>' + ''.join(cells) + '</table:table-row>'
 
 
 def table(name, columns, rows, attrs=''):
@@ -36,12 +33,6 @@ def sheet(name, title, shift):
 
 
 body = sheet('Week-05', 'Shift plan, week 5', 0) + sheet('Week-06', 'Shift plan, week 6', 1) + sheet('Week_07(draft)', 'Shift plan, week 7 (draft)', 2)
-
-
-def cell_style(name, cell='', text='', para='', data=''):
-    return (f'<style:style style:name="{name}" style:family="table-cell" style:parent-style-name="Default"{data}><style:table-cell-properties style:vertical-align="middle" {cell}/>'
-            f'<style:paragraph-properties {para}/><style:text-properties {text}/></style:style>')
-
 
 line = 'fo:border="0.5pt solid #b0b7bc"'
 automatic = (

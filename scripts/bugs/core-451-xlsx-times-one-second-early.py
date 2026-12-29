@@ -2,8 +2,7 @@
 """Phone log (XLSX): date and time of each call in one cell, all calls start at a full minute."""
 from datetime import date
 from office import REL, S, XML, escape, ooxml, rels, save, target
-
-strings, cells = [], {}
+from xlsx import cells, strings
 
 
 def put(ref, value, style='Text', formula=''):

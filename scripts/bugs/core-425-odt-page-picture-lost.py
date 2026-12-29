@@ -1,14 +1,8 @@
 #!/usr/bin/env python3
 """Swimming certificate (ODT) with a picture as page background; the page colour is transparent, as Writer stores it."""
-import math, struct, zlib
-from office import FONTS, odf, save, target
-
-
-def png(width, height, pixel):
-    """pixel(x, y) -> (r, g, b)"""
-    chunk = lambda kind, data: struct.pack('>I', len(data)) + kind + data + struct.pack('>I', zlib.crc32(kind + data))
-    lines = b''.join(b'\0' + bytes(c for x in range(width) for c in pixel(x, y)) for y in range(height))
-    return b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', width, height, 8, 2, 0, 0, 0)) + chunk(b'IDAT', zlib.compress(lines, 9)) + chunk(b'IEND', b'')
+import math
+from odt import p
+from office import FONTS, odf, png, save, target
 
 
 def waves(x, y):
@@ -18,10 +12,6 @@ def waves(x, y):
         return 40, 110, 160
     depth = sum(y > base + 5 * math.sin((x + shift) / 14) for base, shift in ((228, 0), (246, 20), (264, 45)))
     return ((244, 250, 253), (196, 226, 240), (160, 207, 230), (124, 186, 218))[depth] if edge > 12 else (255, 255, 255)
-
-
-def p(style, *lines):
-    return ''.join(f'<text:p text:style-name="{style}">{t}</text:p>' for t in lines)
 
 
 body = (

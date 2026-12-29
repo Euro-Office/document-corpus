@@ -1,26 +1,7 @@
 #!/usr/bin/env python3
 """Packing list for a scout camp (DOCX) with bulleted lists. The word count of the editor is the point of this file."""
-from office import REL, W, XML, escape, ooxml, rels, save, target
-
-
-def r(text, rpr=''):
-    return f'<w:r><w:rPr>{rpr}</w:rPr><w:t xml:space="preserve">{escape(text)}</w:t></w:r>'
-
-
-def p(content, style='BodyText', extra=''):
-    """content: plain text, or runs"""
-    ppr = (f'<w:pStyle w:val="{style}"/>' if style else '') + extra
-    return f'<w:p><w:pPr>{ppr}</w:pPr>{content if content.startswith("<") else r(content) if content else ""}</w:p>'
-
-
-def section(refs='', kind='', size='<w:pgSz w:w="11906" w:h="16838"/>'):
-    return (f'<w:sectPr>{refs}' + (f'<w:type w:val="{kind}"/>' if kind else '') + size +
-            '<w:pgMar w:top="1418" w:right="1418" w:bottom="1134" w:left="1418" w:header="709" w:footer="709" w:gutter="0"/></w:sectPr>')
-
-
-def style(sid, name, ppr='', rpr='', base='Normal'):
-    return (f'<w:style w:type="paragraph" w:styleId="{sid}"><w:name w:val="{name}"/><w:basedOn w:val="{base}"/>'
-            f'<w:pPr>{ppr}</w:pPr><w:rPr>{rpr}</w:rPr></w:style>')
+from docx import p, section, style
+from office import REL, W, XML, ooxml, rels, save, target
 
 
 def document(title, body, named='', parts={}, compat='<w:doNotUseHTMLParagraphAutoSpacing/>', fonts='w:ascii="Liberation Sans" w:hAnsi="Liberation Sans" w:cs="Liberation Sans"'):

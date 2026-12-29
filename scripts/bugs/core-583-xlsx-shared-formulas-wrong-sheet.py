@@ -2,8 +2,7 @@
 """Sales per quarter (XLSX): formulas filled down as shared formulas, with digits in sheet, function and range names."""
 from math import log10
 from office import REL, S, XML, escape, ooxml, rels, save, target
-
-strings, cells = [], {}
+from xlsx import cells, strings
 
 
 def put(ref, value, style='Text', formula='', sheet=0):

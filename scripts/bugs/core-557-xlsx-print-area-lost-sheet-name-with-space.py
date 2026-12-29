@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Room booking plan (XLSX): the print area leaves out the internal notes, and the sheet name has a space and brackets."""
 from office import REL, S, XML, escape, ooxml, rels, save, target
-
-strings, cells = [], {}
+from xlsx import cells, strings
 
 
 def put(ref, value, style='Text', formula=''):

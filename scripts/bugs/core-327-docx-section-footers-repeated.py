@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Room booking sheets (DOCX, A5), one section per room, each with a footer of its own."""
+from docx import style
 from office import REL, W, XML, escape, ooxml, rels, save, target
 
 
@@ -38,12 +39,6 @@ for n, (room, floor, seats, contact, phone) in enumerate(ROOMS, 1):
                '<w:pgMar w:top="1134" w:right="850" w:bottom="1134" w:left="850" w:header="1134" w:footer="567" w:gutter="0"/></w:sectPr>')
     note = 'Write your name into a free field. Leave the room tidy and close the windows.'
     body += p(note, 'Normal', '<w:spacing w:before="200"/>' + (section if n < len(ROOMS) else '')) + (section if n == len(ROOMS) else '')
-
-
-def style(sid, name, ppr='', rpr='', base='Normal'):
-    return (f'<w:style w:type="paragraph" w:styleId="{sid}"><w:name w:val="{name}"/><w:basedOn w:val="{base}"/>'
-            f'<w:pPr>{ppr}</w:pPr><w:rPr>{rpr}</w:rPr></w:style>')
-
 
 styles = XML + (
     f'<w:styles xmlns:w="{W}"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Liberation Sans" w:hAnsi="Liberation Sans" w:cs="Liberation Sans"/>'

@@ -1,12 +1,8 @@
 #!/usr/bin/env python3
 """Inventory of a workshop (ODT) created by one person and last saved by another; the dates have no time zone, as Writer stores them."""
 import re
+from odt import p
 from office import FONTS, odf, save, target
-
-
-def p(style, *lines):
-    return ''.join(f'<text:p text:style-name="{style}">{t}</text:p>' for t in lines)
-
 
 TOOLS = [('Cordless drill', '4', 'Cupboard A', 'Two batteries each'), ('Jigsaw', '2', 'Cupboard A', 'Blades in the drawer below'), ('Belt sander', '1', 'Shelf 3', 'Dust bag is torn'),
          ('Clamp, 60 cm', '12', 'Wall', ''), ('Spirit level', '3', 'Wall', ''), ('Safety glasses', '10', 'Box at the door', 'Clean after use'), ('Workbench', '5', 'Room', 'Number 4 wobbles')]

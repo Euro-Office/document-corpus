@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Library loans per quarter (ODS): two years are folded away, the current year is open."""
+from ods import cell_style, row
 from office import FONTS, escape, odf, save, target
 
 
@@ -10,10 +11,6 @@ def cell(value=None, style='Text', formula=''):
     if isinstance(value, str):
         return f'<table:table-cell table:style-name="{style}" office:value-type="string"><text:p>{escape(value)}</text:p></table:table-cell>'
     return f'<table:table-cell table:style-name="{style}"{f} office:value-type="float" office:value="{value}"><text:p>{value:,}</text:p></table:table-cell>'
-
-
-def row(*cells, attrs='', style='Row'):
-    return f'<table:table-row table:style-name="{style}"{attrs}>' + ''.join(cells) + '</table:table-row>'
 
 
 def table(name, columns, rows, attrs=''):
@@ -36,12 +33,6 @@ for year, quarters in LOANS.items():
     rows += row(cell(f'Total {year}', 'Sum'), *(cell(sum(q[i] for q in quarters), 'Sum', f'SUM([.{c}{first}:.{c}{first + 3}])') for i, c in enumerate('BCD')))
     first += 5
 body = table('Loans', 'ABCD', rows)
-
-
-def cell_style(name, cell='', text='', para='', data=''):
-    return (f'<style:style style:name="{name}" style:family="table-cell" style:parent-style-name="Default"{data}><style:table-cell-properties style:vertical-align="middle" {cell}/>'
-            f'<style:paragraph-properties {para}/><style:text-properties {text}/></style:style>')
-
 
 line = 'fo:border="0.5pt solid #b0b7bc"'
 automatic = (

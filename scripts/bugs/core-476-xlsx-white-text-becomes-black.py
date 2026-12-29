@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Pool opening hours (XLSX): white text on dark cells, white lines and black cells, stored as system colours."""
 from office import REL, S, XML, escape, ooxml, rels, save, target
-
-strings, cells = [], {}
+from xlsx import cells, strings
 
 
 def put(ref, value, style='Text', formula=''):

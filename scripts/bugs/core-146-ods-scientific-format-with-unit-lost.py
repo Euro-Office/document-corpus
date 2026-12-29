@@ -1,13 +1,10 @@
 #!/usr/bin/env python3
 """Water analysis (ODS): small numbers in scientific notation with a unit in the number format."""
-from office import FONTS, escape, odf, save, target
+from ods import cell, cell_style
+from office import FONTS, odf, save, target
 
 SAMPLES = (('Calcium', 1.85e-3, 2.1e-3), ('Magnesium', 4.2e-4, 5.0e-4), ('Sodium', 9.1e-4, 8.7e-4), ('Potassium', 6.4e-5, 7.7e-5), ('Nitrate', 2.9e-4, 3.3e-4), ('Iron', 1.8e-6, 3.6e-6))
 HEIGHTS, WIDTHS = {'Row': 0.6}, dict.fromkeys('ABCD', 4)
-
-
-def cell(value, style='Text'):
-    return f'<table:table-cell table:style-name="{style}" office:value-type="string"><text:p>{escape(value)}</text:p></table:table-cell>'
 
 
 def amount(value):
@@ -22,12 +19,6 @@ rows = (row(cell('Water analysis, well at Mill Lane', 'Title')) + row(cell('Samp
         + row(*(cell(t, 'Head') for t in ('Substance', 'January', 'April', 'Limit')))
         + ''.join(row(cell(name, 'Cell'), amount(first), amount(second), amount(5e-3)) for name, first, second in SAMPLES))
 body = '<table:table table:name="Analysis" table:style-name="Sheet">' + ''.join(f'<table:table-column table:style-name="Col{c}"/>' for c in WIDTHS) + rows + '</table:table>'
-
-
-def cell_style(name, cell='', text='', para='', data=''):
-    return (f'<style:style style:name="{name}" style:family="table-cell" style:parent-style-name="Default"{data}><style:table-cell-properties style:vertical-align="middle" {cell}/>'
-            f'<style:paragraph-properties {para}/><style:text-properties {text}/></style:style>')
-
 
 line = 'fo:border="0.5pt solid #b0b7bc"'
 automatic = (

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Delivery note (ODS): three high empty rows at the end of the sheet leave room for signature and stamp."""
+from ods import cell_style, row
 from office import FONTS, escape, odf, save, target
 
 
@@ -10,10 +11,6 @@ def cell(value=None, style='Text', formula='', inner=''):
     if isinstance(value, str):
         return f'<table:table-cell table:style-name="{style}"{f} office:value-type="string"><text:p>{escape(value)}</text:p></table:table-cell>'
     return f'<table:table-cell table:style-name="{style}"{f} office:value-type="float" office:value="{value}"><text:p>{value:,}</text:p></table:table-cell>'
-
-
-def row(*cells, attrs='', style='Row'):
-    return f'<table:table-row table:style-name="{style}"{attrs}>' + ''.join(cells) + '</table:table-row>'
 
 
 def table(name, columns, rows, attrs='', style='Sheet'):
@@ -35,12 +32,6 @@ empty = '<table:table-cell table:number-columns-repeated="3"/>'
 rows += row(cell(None, inner=box), style='High') + row(empty, style='High') * 2
 rows += row(empty, attrs=' table:number-rows-repeated="1048562"') + row(empty)
 body = table('Delivery', 'ABC', rows)
-
-
-def cell_style(name, cell='', text='', para='', data=''):
-    return (f'<style:style style:name="{name}" style:family="table-cell" style:parent-style-name="Default"{data}><style:table-cell-properties style:vertical-align="middle" {cell}/>'
-            f'<style:paragraph-properties {para}/><style:text-properties {text}/></style:style>')
-
 
 line = 'fo:border="0.5pt solid #b0b7bc"'
 automatic = (

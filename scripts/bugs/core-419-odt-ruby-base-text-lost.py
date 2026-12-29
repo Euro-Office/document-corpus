@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
 """Phrase sheet for a trip to Japan (ODT): the pronunciation stands as ruby text above the Japanese words."""
+from odt import p
 from office import FONTS, odf, save, target
-
-
-def p(style, *lines):
-    return ''.join(f'<text:p text:style-name="{style}">{t}</text:p>' for t in lines)
 
 
 def ruby(base, reading):

@@ -1,19 +1,7 @@
 #!/usr/bin/env python3
 """Loan register (ODS), the date format has a second part for text, as in files that started in Excel."""
+from ods import cell, cell_style, row
 from office import FONTS, escape, odf, save, target
-
-
-def cell(value=None, style='Text', formula='', inner=''):
-    f = f' table:formula="of:={escape(formula)}"' if formula else ''
-    if value is None:
-        return f'<table:table-cell table:style-name="{style}">{inner}</table:table-cell>'
-    if isinstance(value, str):
-        return f'<table:table-cell table:style-name="{style}"{f} office:value-type="string"><text:p>{escape(value)}</text:p></table:table-cell>'
-    return f'<table:table-cell table:style-name="{style}"{f} office:value-type="float" office:value="{value}"><text:p>{value:,}</text:p></table:table-cell>'
-
-
-def row(*cells, attrs='', style='Row'):
-    return f'<table:table-row table:style-name="{style}"{attrs}>' + ''.join(cells) + '</table:table-row>'
 
 
 def table(name, columns, rows, attrs='', style='Sheet'):
@@ -36,12 +24,6 @@ def date(value):
 rows = row(cell('Loan register, media room', 'Title')) + row(cell()) + row(*(cell(t, 'Head') for t in ('Device', 'Borrowed by', 'From', 'Returned')))
 rows += ''.join(row(cell(what, 'Cell'), cell(who, 'Cell'), date(start), date(end)) for what, who, start, end in LOANS)
 body = table('Loans', 'ABCD', rows)
-
-
-def cell_style(name, cell='', text='', para='', data=''):
-    return (f'<style:style style:name="{name}" style:family="table-cell" style:parent-style-name="Default"{data}><style:table-cell-properties style:vertical-align="middle" {cell}/>'
-            f'<style:paragraph-properties {para}/><style:text-properties {text}/></style:style>')
-
 
 line = 'fo:border="0.5pt solid #b0b7bc"'
 automatic = (

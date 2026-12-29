@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
 """Noise measurement report (ODT) with table captions made of a label, a number field and a text."""
+from odt import p
 from office import FONTS, odf, save, target
-
-
-def p(style, text):
-    return f'<text:p text:style-name="{style}">{text}</text:p>'
 
 
 def caption(number, text):
