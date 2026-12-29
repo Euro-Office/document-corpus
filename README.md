@@ -9,11 +9,25 @@ Office documents for regression tests, feature tests and day-to-day development.
 | `bugs/`     | Minimal reproducers for reported bugs     | `<repo>-<issue#>-description.ext`      |
 | `features/` | One file per feature under test           | `<feature>.ext`, e.g. `tracked-changes.docx` |
 | `samples/`  | Realistic documents for general dev use   | descriptive kebab-case                  |
+| `scripts/`  | Generators and checks for sample files    | `generate-<ext>.py`, `check-<ext>.py`   |
 
 - Use lowercase kebab-case names, no subfolders.
 - CI checks names with [`.github/check-filenames.sh`](.github/check-filenames.sh), run it locally before committing.
 - Bug files are prefixed with the lowercase Euro-Office repo name (underscores become hyphens) and issue number, e.g. `core-157-…`, `documentserver-215-…`, `build-tools-12-…`.
 - Bugs that need several files share that prefix, e.g. `core-1234-source.docx`, `core-1234-roundtrip.odt`.
+
+## Generated samples
+
+The `*-ooxml-kitchen-sink-test` files are written by the scripts in `scripts/`. Change the script, not the file, then regenerate and check it:
+
+```sh
+python3 scripts/generate-xlsx.py samples/spreadsheet-editor-ooxml-kitchen-sink-test.xlsx
+python3 scripts/check-xlsx.py samples/spreadsheet-editor-ooxml-kitchen-sink-test.xlsx
+```
+
+- Use Python 3.12 or newer, older versions fail or write slightly different values
+- Validating against the ECMA-376 schemas needs `xmllint` and a local copy of the schemas, the header of each check script lists its arguments
+- Open the file in Microsoft Office as well: the schemas do not catch everything that Office rejects
 
 ## Sidecar notes
 
